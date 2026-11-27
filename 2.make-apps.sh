@@ -117,7 +117,9 @@ make -j$NUM_THREAD
 cp src/strace "$(pwd)/../../output/usr/bin"
 cd ..
 
-
+echo "----------------- BUILD DRASTIC ---------------"
+cd nds-x39
+./build-drastic.sh
 #git clone --branch r24 https://github.com/notaz/pcsx_rearmed.git
 #cd pcsx_rearmed
 #git submodule init

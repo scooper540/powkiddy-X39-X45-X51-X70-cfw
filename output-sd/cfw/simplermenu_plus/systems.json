@@ -704,8 +704,7 @@
         "category": "handheld",
         "selectedExec": "drastic",
         "execs": [
-            "drastic",
-            "desmume2015_libretro"
+            "drastic"
         ],
         "romDirs": [
             "NDS"
