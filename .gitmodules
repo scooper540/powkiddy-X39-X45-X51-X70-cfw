@@ -8,3 +8,7 @@
 	path = project/simplermenu_plus
 	url = https://github.com/scooper540/simplermenu_plus.git
 	branch = powkiddy
+[submodule "project/nds"]
+	path = project/nds
+	url = https://github.com/scooper540/nds.git
+	branch = powkiddy
