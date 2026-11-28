@@ -12,3 +12,7 @@
 	path = project/nds
 	url = https://github.com/scooper540/nds.git
 	branch = powkiddy
+[submodule "project/pcsx_rearmed"]
+	path = project/pcsx_rearmed
+	url = https://github.com/scooper540/pcsx_rearmed.git
+	branch = powkiddy
