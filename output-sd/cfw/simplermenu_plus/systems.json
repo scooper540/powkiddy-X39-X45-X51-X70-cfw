@@ -699,6 +699,22 @@
             ".uni", ".7z"
         ]
     },
+    "NINTENDO DS": {
+        "enabled": true,
+        "category": "handheld",
+        "selectedExec": "drastic",
+        "execs": [
+            "drastic"
+        ],
+        "romDirs": [
+            "NDS"
+        ],
+        "romExts": [
+            ".nds",
+            ".zip",
+            ".7z"
+        ]
+    },
     "ODYSSEY / VIDEOPAC": {
         "enabled": true,
         "category": "console",

@@ -1,0 +1,3 @@
+#!/bin/sh -x
+# DraStic standalone (steward-fu NDS layer, framebuffer build for X39)
+/mnt/card/cfw/apps/drastic/launch.sh "$1"
