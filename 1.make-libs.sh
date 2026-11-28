@@ -70,6 +70,7 @@ make -j$NUM_THREAD
 make install DESTDIR=$SYSROOT
 #update pkg-config sdl because it's searching in rpath host libs...
 sed -i 's|-Wl,-rpath,[^ ]*||; s|-lpthread|-lpthread -lasound|' $SYSROOT/usr/local/lib/pkgconfig/sdl.pc
+sed -i "s|^prefix=.*|prefix=$SYSROOT/usr/local|" "$SYSROOT/usr/local/bin/sdl-config"
 # Drop libtool archives before SDL_image links against SDL to avoid absolute
 # dependency paths like /usr/local/lib/libts.la leaking out of DESTDIR installs.
 find "$SYSROOT" -name "*.la" -delete
@@ -108,7 +109,7 @@ make install DESTDIR=$SYSROOT
 cd ..
 
 rm -rf SDL_gfx
-git clone https://github.com/ferzkopp/SDL_gfx.git
+git clone -b v2.0.27 https://github.com/ferzkopp/SDL_gfx.git
 cd SDL_gfx
 ./configure --host=$ARMABI --build=$(gcc -dumpmachine) --disable-mmx
 make -j$NUM_THREAD
@@ -194,10 +195,8 @@ tar xjf ffmpeg-4.4.4.tar.bz2
 cd ffmpeg-4.4.4
 
 echo "Configuring FFmpeg (Fully Static)..."
-make clean || true
-make distclean || true
 
-./configure \
+PATH=$PATHGCC:$PATH ./configure \
   --prefix=/usr/local \
   --enable-cross-compile \
   --cross-prefix="${ARMABI}-" \
@@ -214,12 +213,17 @@ make distclean || true
   --disable-vdpau \
   --disable-vaapi \
   --enable-gpl \
-  --enable-nonfree
+  --enable-nonfree \
+  --cc=$CC \
+  --nm=$NM \
+  --cxx=$CXX \
+  --ar=$AR
+  
 
 echo "Building FFmpeg..."
-make -j$NUM_THREAD
+PATH=$PATHGCC:$PATH make -j$NUM_THREAD
 
 echo "Installing FFmpeg to Sysroot..."
-make install DESTDIR="$SYSROOT"
+PATH=$PATHGCC:$PATH make install DESTDIR="$SYSROOT"
 
 cd ..

@@ -18,7 +18,7 @@ NDS="$PROJECT/nds"
 J=$(nproc)
 mkdir -p "$DEPS" "$BUILD"
 
-export CFLAGS="$CFLAGS -O2 -fPIC -I$DEPS/include"
+export CFLAGS="$CFLAGS -Os -fPIC -I$DEPS/include"
 export CXXFLAGS="$CFLAGS"
 export CPPFLAGS="-I$DEPS/include"
 export LDFLAGS="$LDFLAGS -L$DEPS/lib -Wl,-rpath-link,$DEPS/lib"

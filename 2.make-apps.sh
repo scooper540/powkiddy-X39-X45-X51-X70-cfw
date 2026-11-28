@@ -57,6 +57,8 @@ make \
 	CC="$CC" \
 	CFLAGS="$CFLAGS -I. -I$SYSROOT/usr/local/include/SDL -I$SYSROOT/usr/local/include -D_GNU_SOURCE=1 -D_REENTRANT -DVERSION=\\\"0.3\\\" -DPOWKIDDY -std=gnu11 -fPIC -ffunction-sections -fdata-sections -Wall" \
 	LDFLAGS="-lc -L$SYSROOT/usr/local/lib -L$SYSROOT/usr/lib -lSDL -lpthread -lutil -lasound"
+rm -rf "$(pwd)/../../output-sd/cfw/apps/st"
+mkdir "$(pwd)/../../output-sd/cfw/apps/st"
 cp st "$(pwd)/../../output-sd/cfw/apps/st"
 cd ..
 
@@ -120,8 +122,18 @@ cd ..
 echo "----------------- BUILD DRASTIC ---------------"
 cd nds-x39
 ./build-drastic.sh
-#git clone --branch r24 https://github.com/notaz/pcsx_rearmed.git
-#cd pcsx_rearmed
-#git submodule init
-#git submodule update
-#SDL_CONFIG=$SYSROOT/usr/local/bin/sdl-config ./configure --enable-neon --enable-threads --sound-drivers=sdl
+
+
+cd ..
+cd pcsx_rearmed
+git submodule init
+git submodule update
+SDL_CONFIG=$SYSROOT/usr/local/bin/sdl-config ./configure --enable-neon --enable-threads --sound-drivers="alsa"
+make -j8 X39=1
+rm -rf "$(pwd)/../../output-sd/cfw/apps/pcsx"
+mkdir "$(pwd)/../../output-sd/cfw/apps/pcsx"
+cp pcsx "$(pwd)/../../output-sd/cfw/apps/pcsx"
+cp -rf skin "$(pwd)/../../output-sd/cfw/apps/pcsx"
+cp -rf plugins "$(pwd)/../../output-sd/cfw/apps/pcsx"
+cd ..
+

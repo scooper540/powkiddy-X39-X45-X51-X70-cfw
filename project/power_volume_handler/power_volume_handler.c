@@ -252,7 +252,7 @@ static int any_process_running(void)
 
     int found = 0;
 
-    char *tok = strtok(copy, ";");
+    char *tok = strtok(copy, ":");
 
     while (tok)
     {

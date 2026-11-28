@@ -135,14 +135,17 @@ build_core_simple() {
 
 rm -rf libretro-super
 git clone https://github.com/libretro/libretro-super.git
+
 cd "$LIBRETRO"
+
+build_core_custom prboom Makefile . "-ldl -lrt -lm -lpthread"
 build_core 2048
 build_core_simple mrboom
-build_core_simple prboom
+
 build_core gambatte
 build_core_custom gearboy Makefile platforms/libretro/
 build_core_simple gpsp
-build_core mgba
+
 build_core_simple tgbdual
 build_core_custom vbam Makefile src/libretro
 build_core fceumm
@@ -150,7 +153,7 @@ build_core_custom nestopia Makefile libretro
 build_core_simple quicknes
 build_core_simple snes9x2002
 build_core_simple snes9x2005
-build_core snes9x2010
+build_core_custom snes9x2010 Makefile.libretro . "-ldl -lrt -lm -lpthread"
 build_core_custom snes9x Makefile libretro
 build_core picodrive
 build_core pcsx_rearmed
@@ -164,7 +167,7 @@ build_core_simple freeintv
 build_core_simple mednafen_lynx
 build_core_custom_folder vice_xvic Makefile libretro-vice "EMUTYPE=xvic"
 build_core_custom_folder vice_x64 Makefile libretro-vice "EMUTYPE=x64"
-build_core_custom_platform uae4arm Makefile .
+
 build_core_simple atari800
 build_core_simple bluemsx
 build_core_custom_platform cap32 Makefile . rg35xx "CROSS_COMPILE=$PATHGCC/$ARMABI-"
@@ -181,7 +184,6 @@ build_core pokemini
 build_core_simple prosystem
 build_core_custom puae2021 Makefile . "-ldl -lrt -lm -lpthread"
 build_core_simple dosbox_pure
-build_core_custom scummvm Makefile backends/platform/libretro
 build_core_custom_platform vecx Makefile.libretro . classic_armv7_a7 "HAS_GPU=0"
 build_core_simple stella2014
 build_core_custom fbneo Makefile src/burner/libretro "-pthread -lrt"
@@ -190,6 +192,8 @@ mv libretro-fbneo/src/burner/libretro/fbneo_libretro.so libretro-fbneo/src/burne
 
 ./libretro-fetch.sh genesis_plus_gx
 ./libretro-build.sh genesis_plus_gx
+
+
 
 wget -O /tmp/file.zip "https://buildbot.libretro.com/nightly/linux/armv7-neon-hf/latest/fbneo_libretro.so.zip" && unzip /tmp/file.zip -d dist/unix
 wget -O /tmp/file.zip "https://buildbot.libretro.com/nightly/linux/armv7-neon-hf/latest/tic80_libretro.so.zip" && unzip /tmp/file.zip -d dist/unix
@@ -201,6 +205,33 @@ unset CFLAGS
 unset CCFLAGS
 unset CXXFLAGS
 CPPFLAGS="-Os $TARGET_ARCH_FLAGS --sysroot=$SYSROOT -I$SYSROOT/usr/include" ./libretro-build.sh mednafen_pce
+
+#core to rebuild here
+./libretro-fetch.sh uae4arm
+cd libretro-uae4arm
+git checkout dafd48fad7510ebc2f90ebdee8331bbdcf65fd49
+sed -i 's/-O3/-Os/g; s/-O2/-Os/g; s/-mtune=cortex-a7//g; s/-mfpu=neon-vfpv4//g; s/-mfloat-abi=hard//g; s/-march=armv7-a//g; s/-march=armv7ve//g; s/-static-libgcc//g; s/-static-libstdc++//g; s/-flto=4//g; s/-fwhole-program//g; s/$(findstring armv,$(platform)/$(findstring armv8,$(platform)/g;' Makefile
+make -f Makefile -j$NUM_THREAD
+cd ..
+
+
+./libretro-fetch.sh mgba
+cd libretro-mgba
+git checkout 517e518c48e351def04042dc159064dd098830a9
+sed -i 's/-O3/-Os/g; s/-O2/-Os/g; s/-mtune=cortex-a7//g; s/-mfpu=neon-vfpv4//g; s/-mfloat-abi=hard//g; s/-march=armv7-a//g; s/-march=armv7ve//g; s/-static-libgcc//g; s/-static-libstdc++//g; s/-flto=4//g; s/-fwhole-program//g; s/$(findstring armv,$(platform)/$(findstring armv8,$(platform)/g;' Makefile.libretro
+cd ..
+platform=classic_armv7_a7 ./libretro-build.sh mgba
+
+
+
+#build_core_custom scummvm Makefile backends/platform/libretro
+./libretro-fetch.sh scummvm
+cd libretro-scummvm
+git checkout 660e13b0764fe2be39b6d723345ecabfbb318cc5
+cd backends/platform/libretro
+sed -i 's/-O3/-Os/g; s/-O2/-Os/g; s/-mtune=cortex-a7//g; s/-mfpu=neon-vfpv4//g; s/-mfloat-abi=hard//g; s/-march=armv7-a//g; s/-march=armv7ve//g; s/-static-libgcc//g; s/-static-libstdc++//g; s/-flto=4//g; s/-fwhole-program//g; s/$(findstring armv,$(platform)/$(findstring armv8,$(platform)/g;' Makefile
+platform=classic_armv7_a7 make -f Makefile -j$NUM_THREAD
+cd "$LIBRETRO"
 
 # delete cores from output to avoid error during copy at the end of the script
 rm -rf dist/unix/mednafen_pce_libretro.so
