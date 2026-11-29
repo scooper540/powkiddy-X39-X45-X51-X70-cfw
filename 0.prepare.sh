@@ -1,4 +1,4 @@
-$#!/bin/sh
+#!/bin/sh
 
 ## install needed
 sudo apt-get -y update
