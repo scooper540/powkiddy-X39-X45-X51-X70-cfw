@@ -236,6 +236,7 @@ cd "$LIBRETRO"
 # delete cores from output to avoid error during copy at the end of the script
 rm -rf dist/unix/mednafen_pce_libretro.so
 rm -rf dist/unix/genesis_plus_gx_libretro.so
+rm -rf dist/unix/mgba_libretro.so
 
 # copy bluemsx and scummvm data files to output-sd
 cp libretro-bluemsx/system/bluemsx/* $OUTPUT_CORES/../system/ -rf

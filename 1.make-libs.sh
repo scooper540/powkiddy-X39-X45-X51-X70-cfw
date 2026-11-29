@@ -46,7 +46,7 @@ make install DESTDIR=$SYSROOT
 cd ..
 
 rm -rf tslib
-git clone https://github.com/libts/tslib.git
+git clone -b 1.24 https://github.com/libts/tslib.git
 cd tslib
 ./autogen.sh
 ./configure --host=$ARMABI --build=$(gcc -dumpmachine)
@@ -149,7 +149,6 @@ rsync -aL boost/ "${SYSROOT}/usr/include/boost/"
 cd ..
 
 rm -rf tiff-4.6.0
-wget https://download.osgeo.org/libtiff/tiff-4.6.0.tar.gz
 tar xf tiff-4.6.0.tar.gz
 cd tiff-4.6.0
 ./configure --host=arm-linux-gnueabihf --build=$(gcc -dumpmachine)
@@ -158,7 +157,6 @@ make install DESTDIR=$SYSROOT
 cd ..
 
 rm -rf tiff-4.0.10
-wget https://download.osgeo.org/libtiff/tiff-4.0.10.tar.gz
 tar xf tiff-4.0.10.tar.gz
 cd tiff-4.0.10
 ./configure --host=arm-linux-gnueabihf --build=$(gcc -dumpmachine)
@@ -167,7 +165,6 @@ make install DESTDIR=$SYSROOT
 cd ..
 
 rm -rf libwebp-1.2.4
-wget https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.2.4.tar.gz
 tar xf libwebp-1.2.4.tar.gz
 cd libwebp-1.2.4
 ./configure --host=arm-linux-gnueabihf --build=$(gcc -dumpmachine) --enable-neon
@@ -176,7 +173,6 @@ make install DESTDIR=$SYSROOT
 cd ..
 
 rm -rf libmad-0.15.1b
-wget https://downloads.sourceforge.net/mad/libmad-0.15.1b.tar.gz
 tar xf libmad-0.15.1b.tar.gz
 cd libmad-0.15.1b
 CFLAGS="${CFLAGS} -marm" ./configure --host=arm-linux-gnueabihf --build=$(gcc -dumpmachine)
@@ -185,11 +181,6 @@ make install DESTDIR=$SYSROOT
 cd ..
 
 rm -rf ffmpeg-4.4.4
-if [ ! -f "ffmpeg-4.4.4.tar.bz2" ]; then
-    echo "Downloading FFmpeg 4.4.4..."
-    wget https://ffmpeg.org/releases/ffmpeg-4.4.4.tar.bz2
-fi
-
 echo "Extracting FFmpeg..."
 tar xjf ffmpeg-4.4.4.tar.bz2
 cd ffmpeg-4.4.4
