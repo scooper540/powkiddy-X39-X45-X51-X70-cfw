@@ -1,0 +1,22 @@
+[
+    {
+        "name": "FAVORITES",
+        "action": "ROMLIST-Favorites"
+    },
+    {
+        "name": "HISTORY",
+        "action": "ROMLIST-History"
+    },
+	{
+        "name": "ALL",
+        "action": "SYSTEMS"
+    },
+    {
+        "name": "OTHERS",
+        "action": "SYSTEMS-misc"
+    },
+    {
+        "name": "SETTINGS",
+        "action": "SETTINGS"
+    }
+]

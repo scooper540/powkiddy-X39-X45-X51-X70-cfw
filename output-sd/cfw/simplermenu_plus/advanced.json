@@ -1,0 +1,39 @@
+[
+    {
+        "name": "RAM usage",
+        "description": "free -m",
+        "command": "free -m"
+    },
+    {
+        "name": "Disk usage",
+        "description": "df -h",
+        "command": "df -h"
+    },
+    {
+        "name": "CPU",
+        "description": "freq / temp / load",
+        "command": "f=/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq; [ -r $f ] && echo \"Frequency: $(( $(cat $f) / 1000 )) MHz\"; t=/sys/class/thermal/thermal_zone0/temp; [ -r $t ] && echo \"Temperature: $(( $(cat $t) / 1000 )) C\"; echo \"Load: $(cat /proc/loadavg)\"; echo \"Uptime: $(cut -d' ' -f1 /proc/uptime) s\""
+    },
+    {
+        "name": "Top processes",
+        "description": "by memory",
+        "command": "ps -o pid,rss,comm 2>/dev/null | sort -k2 -n -r | head -20 || ps"
+    },
+    {
+        "name": "Swap status",
+        "command": "cat /proc/swaps; echo; free -m"
+    },
+    {
+        "name": "Swap ON",
+        "description": "256 MB ./swapfile",
+        "command": "[ -f ./swapfile ] || (dd if=/dev/zero of=./swapfile bs=1M count=256 && chmod 600 ./swapfile && mkswap ./swapfile); swapon ./swapfile; cat /proc/swaps"
+    },
+    {
+        "name": "Swap OFF",
+        "command": "swapoff ./swapfile; cat /proc/swaps"
+    },
+    {
+        "name": "Network",
+        "command": "ip addr 2>/dev/null || ifconfig"
+    }
+]

@@ -1,0 +1,2 @@
+#!/bin/sh -x
+ffmpeg -loglevel quiet -re -i "$1" -vf transpose=2 -pix_fmt rgb565le -f fbdev /dev/fb0 -f alsa default

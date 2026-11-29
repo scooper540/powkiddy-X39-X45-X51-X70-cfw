@@ -15,7 +15,7 @@ echo 900000 > /sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq
 
 /etc/backlight.sh open &
 #tinymix 35 1 &
-export SOUND_PROCESS_LIST=retroarch
+export SOUND_PROCESS_LIST=retroarch:ffmpeg:pcsx:drastic
 tinymix 30 1 &
 tinymix 35 1 &
 tinymix 15 20 &
