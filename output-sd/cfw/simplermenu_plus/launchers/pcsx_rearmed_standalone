@@ -1,2 +1,27 @@
 #!/bin/sh -x
-/mnt/card/cfw/apps/pcsx/pcsx
+#export X39_JOY_BUTTONS=1
+# PCSX-ReARMed (X39 build) - scaling / filter from SimplerMenu
+#   SIMPLERMENU_SCALING = fullscreen | core | integer | fullheight
+#   SIMPLERMENU_FILTER  = bicubic | bilinear | nearest | software_nearest | catmull | sharp_bilinear | lanczos
+# An X39_* variable already exported wins over the SimplerMenu value.
+
+case "$SIMPLERMENU_SCALING" in
+    fullscreen) : "${X39_STRETCH:=1}" ;;
+    integer)    : "${X39_INTEGER:=1}" ;;
+    core|fullheight|"") ;;            # 4:3 fit = full height on the panel (default)
+esac
+
+case "$SIMPLERMENU_FILTER" in
+    nearest|software_nearest) : "${X39_DE_FILTER:=0}" ;;  # no software scaler here: DE nearest
+    bilinear)                 : "${X39_DE_FILTER:=1}" ;;
+    sharp_bilinear)           : "${X39_DE_FILTER:=2}" ;;
+    bicubic)                  : "${X39_DE_FILTER:=3}" ;;
+    catmull)                  : "${X39_DE_FILTER:=4}" ;;
+    lanczos)                  : "${X39_DE_FILTER:=5}" ;;
+esac
+
+for v in X39_STRETCH X39_INTEGER X39_DE_FILTER; do
+    eval "[ -n \"\$$v\" ] && export $v"
+done
+
+/mnt/card/cfw/apps/pcsx/pcsx -cdfile "$1"
