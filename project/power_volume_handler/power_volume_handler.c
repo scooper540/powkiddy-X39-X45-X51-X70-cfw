@@ -3,7 +3,9 @@
  * Unified daemon for Powkiddy X39 Pro:
  *   - ADB hotplug (USB PC+Charger detection)
  *   - Earphone detection (via /sys/kernel/debug/gpio)
- *   - Power button long press shutdown (5s)
+ *   - Power button long press shutdown
+ *   - Speaker PA control when a process of SOUND_PROCESS_LIST runs
+ *   - VOL+/VOL- handling (tinymix) when a process of SET_VOLUME_PROCESS_LIST runs
  *
  * Build:
  *   arm-buildroot-linux-uclibcgnueabi-gcc -O2 -o powkiddy_daemon powkiddy_daemon.c
@@ -50,10 +52,24 @@
 #define TINYMIX_PATH            "tinymix"
 #define PA_SWITCH_CTL           "35"    /* speaker on off switch */
 #define ACTIVATE_SOUND          "SOUND_PROCESS_LIST"
+#define SET_SOUND               "SET_VOLUME_PROCESS_LIST"
+#define FULL_VOLUME             "FULL_VOLUME_PROCESS_LIST"  /* hw volume -> VOLUME_MAX when one starts */
+#define PROCESS_LIST_SEP        ":;,"   /* accepted separators in *_PROCESS_LIST */
+
+/* Volume control */
+#define VOLUME_CTL              15      /* tinymix control id for volume */
+#define VOLUME_MIN              0
+#define VOLUME_MAX              40
+#define VOLUME_STEP             1
+#define VOLUME_DEFAULT          20
+#define REPEAT_INITIAL_DELAY_MS 500
+#define REPEAT_RATE_MS          100
 /* Power button */
 #define INPUT_EVENT0            "/dev/input/event0"
 #define INPUT_EVENT1            "/dev/input/event1"
 #define EVDEV_BTN_POWER         116
+#define EVDEV_BTN_VOLUP         115
+#define EVDEV_BTN_VOLDOWN       114
 #define POWER_HOLD_MS           1500
 
 /* Log */
@@ -69,6 +85,14 @@ static int          adb_active   = 0;
 static int          power_pressed     = 0;
 static long long    power_press_time  = 0;
 static int          power_triggered   = 0;
+
+/* Volume state */
+static int          volume_enabled     = 0;   /* refreshed every POLL_INTERVAL_MS */
+static int          current_volume     = -1;
+static int          volup_pressed      = 0;
+static int          voldown_pressed    = 0;
+static long long    vol_press_time     = 0;
+static long long    last_repeat_time   = 0;
 
 /* ─── Time ───────────────────────────────────────────────────────────────── */
 
@@ -235,40 +259,92 @@ static int process_exists(const char *name)
     return 0;
 }
 
-static int any_process_running(void)
+/*
+ * Returns 1 if a process listed in env var `env_name` (separated by ':' ';' or ',')
+ * is running, 0 otherwise.
+ * If the env var is not set / empty, returns `default_if_unset`.
+ */
+static int any_process_running(const char *env_name, int default_if_unset)
 {
-    const char *env = getenv(ACTIVATE_SOUND);
-    //if not found we activate the sound
+    const char *env = getenv(env_name);
     if (!env || !*env)
-        return 1;
+        return default_if_unset;
 
-    /*
-     * strtok modifies buffer
-     */
-
+    /* strtok modifies buffer */
     char *copy = strdup(env);
     if (!copy)
         return 0;
 
     int found = 0;
-
-    char *tok = strtok(copy, ":");
+    char *tok = strtok(copy, PROCESS_LIST_SEP);
 
     while (tok)
     {
-        if (process_exists(tok))
+        if (*tok && process_exists(tok))
         {
-            printf("Found process: %s\n", tok);
             found = 1;
             break;
         }
-
-        tok = strtok(NULL, ";");
+        tok = strtok(NULL, PROCESS_LIST_SEP);
     }
 
     free(copy);
-
     return found;
+}
+
+/* ─── Volume ─────────────────────────────────────────────────────────────── */
+
+static int get_volume(void)
+{
+    char cmd[64];
+    char output[256];
+    int volume = -1;
+
+    snprintf(cmd, sizeof(cmd), TINYMIX_PATH " %d 2>/dev/null", VOLUME_CTL);
+
+    FILE *fp = popen(cmd, "r");
+    if (!fp)
+        return -1;
+
+    if (fgets(output, sizeof(output), fp))
+    {
+        char *value = strchr(output, ':');
+        volume = atoi(value ? value + 1 : output);
+    }
+
+    pclose(fp);
+    return volume;
+}
+
+static void set_volume(int volume)
+{
+    char cmd[64];
+
+    if (volume < VOLUME_MIN) volume = VOLUME_MIN;
+    if (volume > VOLUME_MAX) volume = VOLUME_MAX;
+    if (volume == current_volume) return;   /* already at min/max */
+
+    snprintf(cmd, sizeof(cmd), TINYMIX_PATH " %d %d >/dev/null 2>&1",
+             VOLUME_CTL, volume);
+
+    if (system(cmd) == 0)
+    {
+        current_volume = volume;
+        log_msg("Volume set to %d/%d", volume, VOLUME_MAX);
+    }
+    else
+        log_msg("Volume set failed (%d)", volume);
+}
+
+static void adjust_volume(int delta)
+{
+    if (current_volume < 0)
+    {
+        current_volume = get_volume();
+        if (current_volume < 0)
+            current_volume = VOLUME_DEFAULT;
+    }
+    set_volume(current_volume + delta);
 }
 
 /* ─── ADB management ─────────────────────────────────────────────────────── */
@@ -318,6 +394,27 @@ static void trigger_poweroff(void)
 static void handle_key_event(struct input_event *ev)
 {
     if (ev->type != EV_KEY) return;
+
+    /* ev->value == 2 (kernel autorepeat) ignored: repeat handled in main loop */
+    if (ev->code == EVDEV_BTN_VOLUP || ev->code == EVDEV_BTN_VOLDOWN) {
+        int up = (ev->code == EVDEV_BTN_VOLUP);
+
+        if (ev->value == 1) {
+            if (!volume_enabled)
+                return;
+            /* volume may have been changed by another program: resync */
+            current_volume = get_volume();
+            adjust_volume(up ? VOLUME_STEP : -VOLUME_STEP);
+            volup_pressed    = up;
+            voldown_pressed  = !up;
+            vol_press_time   = get_time_ms();
+            last_repeat_time = vol_press_time;
+        } else if (ev->value == 0) {
+            if (up) volup_pressed = 0;
+            else    voldown_pressed = 0;
+        }
+        return;
+    }
 
     if (ev->code == EVDEV_BTN_POWER) {
         if (ev->value == 1) {
@@ -375,6 +472,8 @@ int main(void)
     int prev_pc       = -1;
     int prev_earphone = -1;
     int prev_loudspeaker = 0; //loudspeaker is off at starting
+    long long last_poll = 0;
+    int prev_full_volume = 0;
     set_pa(0);
 
     while (running) {
@@ -392,7 +491,10 @@ int main(void)
             tv.tv_sec  = 0;
             tv.tv_usec = 50000;  /* 50ms */
 
-            if (select(max_fd + 1, &readfds, NULL, NULL, &tv) > 0) {
+            int sret = select(max_fd + 1, &readfds, NULL, NULL, &tv);
+            if (sret < 0 && errno != EINTR)
+                sleep_ms(50);
+            if (sret > 0) {
                 struct input_event ev;
                 if (event0_fd >= 0 && FD_ISSET(event0_fd, &readfds))
                     while (read(event0_fd, &ev, sizeof(ev)) == sizeof(ev))
@@ -405,6 +507,15 @@ int main(void)
 
         long long now = get_time_ms();
 
+        /* ── Volume repeat while VOL+/VOL- held ── */
+        if (volume_enabled && (volup_pressed || voldown_pressed) &&
+            (now - vol_press_time)   >= REPEAT_INITIAL_DELAY_MS &&
+            (now - last_repeat_time) >= REPEAT_RATE_MS)
+        {
+            adjust_volume(volup_pressed ? VOLUME_STEP : -VOLUME_STEP);
+            last_repeat_time = now;
+        }
+
         /* ── Power button hold check ── */
         if (power_pressed && !power_triggered) {
             if ((now - power_press_time) >= POWER_HOLD_MS) {
@@ -413,8 +524,33 @@ int main(void)
             }
         }
         
+        /* Slow checks (/proc scan, gpio) only every POLL_INTERVAL_MS,
+         * the loop itself runs at select() rate (50ms) for key responsiveness */
+        if ((now - last_poll) < POLL_INTERVAL_MS)
+            continue;
+        last_poll = now;
+
+        //check if volume keys must be handled
+        int vol_found = any_process_running(SET_SOUND, 0);
+        if (vol_found != volume_enabled) {
+            log_msg("Volume keys handling %s", vol_found ? "enabled" : "disabled");
+            volume_enabled = vol_found;
+            if (!volume_enabled)
+                volup_pressed = voldown_pressed = 0;
+            current_volume = -1;  /* force resync on next press */
+        }
+
+        //processes handling their own volume: put hw mixer at max when one starts
+        int full_volume = any_process_running(FULL_VOLUME, 0);
+        if (full_volume && !prev_full_volume) {
+            log_msg("FULL_VOLUME_PROCESS_LIST process started -> volume %d", VOLUME_MAX);
+            current_volume = get_volume();
+            set_volume(VOLUME_MAX);
+        }
+        prev_full_volume = full_volume;
+
         //check if sound output must be set to on
-        int process_found = any_process_running();
+        int process_found = any_process_running(ACTIVATE_SOUND, 1);
         if(process_found == 0) // no process found
         {
             if(prev_loudspeaker == 1)//loudspeaker set to on, we set to off
@@ -474,7 +610,6 @@ int main(void)
    //         prev_pc = (pc == 1 && charger != 0) ? 1 : 0;
      //   }
 
-        sleep_ms(POLL_INTERVAL_MS);
     }
 
     /* Cleanup on exit */
