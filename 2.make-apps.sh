@@ -133,6 +133,7 @@ make -j8 X39=1
 rm -rf "$(pwd)/../../output-sd/cfw/apps/pcsx"
 mkdir "$(pwd)/../../output-sd/cfw/apps/pcsx"
 cp pcsx "$(pwd)/../../output-sd/cfw/apps/pcsx"
+cp pcsx.cfg "$(pwd)/../../output-sd/cfw/apps/pcsx"
 mkdir "$(pwd)/../../output-sd/cfw/apps/pcsx/skin"
 cp -rf skin/* "$(pwd)/../../output-sd/cfw/apps/pcsx/skin"
 mkdir  "$(pwd)/../../output-sd/cfw/apps/pcsx/plugins"
