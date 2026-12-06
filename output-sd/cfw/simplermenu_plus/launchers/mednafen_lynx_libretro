@@ -3,7 +3,9 @@ OLD_ROTATION="$SDL_VIDEO_FBCON_ROTATION"
 unset SDL_VIDEO_FBCON_ROTATION
 RA_CONFIG=/mnt/card/cfw/retroarch/retroarch.cfg
 
-nice -n -20  retroarch -v -c $RA_CONFIG -L /mnt/card/cfw/retroarch/cores/mednafen_lynx_libretro.so "$1"
+# scaling / filter chosen in SimplerMenu+ (SIMPLERMENU_SCALING, SIMPLERMENU_FILTER)
+sh /mnt/card/cfw/simplermenu_plus/retroarch_cfg.sh /tmp/custom_retroarch.cfg
+nice -n -20  retroarch -v -c $RA_CONFIG --appendconfig=/tmp/custom_retroarch.cfg -L /mnt/card/cfw/retroarch/cores/mednafen_lynx_libretro.so "$1"
 export SDL_VIDEO_FBCON_ROTATION=$OLD_ROTATION
 # reset fb
 echo "0,1" > /sys/class/graphics/fb0/pan
