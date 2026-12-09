@@ -809,7 +809,7 @@
         "selectedExec": "drastic",
 		"scaling": "fullheight",
         "filtering": "nearest",
-        "cpuGovernor": "interactive",
+        "cpuGovernor": "performance",
         "execs": [
             "drastic"
         ],
@@ -912,10 +912,10 @@
     "PLAYSTATION": {
         "enabled": true,
         "category": "console",
-        "selectedExec": "pcsx_rearmed_libretro",
+        "selectedExec": "pcsx_rearmed_standalone",
         "scaling": "fullheight",
-        "filtering": "software_nearest",
-        "cpuGovernor": "interactive",
+        "filtering": "nearest",
+        "cpuGovernor": "performance",
         "execs": [
             "pcsx_rearmed_libretro",
 			"pcsx_rearmed_standalone"
