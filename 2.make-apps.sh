@@ -123,7 +123,7 @@ echo "----------------- BUILD DRASTIC ---------------"
 cd nds-x39
 ./build-drastic.sh
 
-
+echo "----------------- BUILD PCSX REARMED ---------------"
 cd ..
 cd pcsx_rearmed
 git submodule init
@@ -140,3 +140,10 @@ mkdir  "$(pwd)/../../output-sd/cfw/apps/pcsx/plugins"
 cp -L plugins/*.so "$(pwd)/../../output-sd/cfw/apps/pcsx/plugins"
 cd ..
 
+echo "----------------- BUILD Device Tree Tool ---------------"
+rm -rf dtc-build
+git clone https://github.com/mathworks/dtc-build.git
+cd dtc-build/mw-dtc/dtc-1.7.2
+make
+make install PREFIX= DESTDIR="$SYSROOT/../output/"
+cd ../../..
