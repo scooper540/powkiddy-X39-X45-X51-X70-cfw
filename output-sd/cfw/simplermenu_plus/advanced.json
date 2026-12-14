@@ -1,39 +1,47 @@
 [
-    {
-        "name": "RAM usage",
-        "description": "free -m",
-        "command": "free -m"
-    },
-    {
-        "name": "Disk usage",
-        "description": "df -h",
-        "command": "df -h"
-    },
-    {
-        "name": "CPU",
-        "description": "freq / temp / load",
-        "command": "f=/sys/devices/system/cpu/cpu0/cpufreq/scaling_cur_freq; [ -r $f ] && echo \"Frequency: $(( $(cat $f) / 1000 )) MHz\"; t=/sys/class/thermal/thermal_zone0/temp; [ -r $t ] && echo \"Temperature: $(( $(cat $t) / 1000 )) C\"; echo \"Load: $(cat /proc/loadavg)\"; echo \"Uptime: $(cut -d' ' -f1 /proc/uptime) s\""
-    },
-    {
-        "name": "Top processes",
-        "description": "by memory",
-        "command": "ps -o pid,rss,comm 2>/dev/null | sort -k2 -n -r | head -20 || ps"
-    },
-    {
-        "name": "Swap status",
-        "command": "cat /proc/swaps; echo; free -m"
-    },
-    {
-        "name": "Swap ON",
-        "description": "256 MB ./swapfile",
-        "command": "[ -f ./swapfile ] || (dd if=/dev/zero of=./swapfile bs=1M count=256 && chmod 600 ./swapfile && mkswap ./swapfile); swapon ./swapfile; cat /proc/swaps"
-    },
-    {
-        "name": "Swap OFF",
-        "command": "swapoff ./swapfile; cat /proc/swaps"
-    },
-    {
-        "name": "Network",
-        "command": "ip addr 2>/dev/null || ifconfig"
-    }
+  {
+    "name": "Enable boot custom image",
+    "description": "",
+    "command": "mkdir -p /tmp/nandp1; mount /dev/nand0p1 /tmp/nandp1 && { cp /mnt/card/cfw/resources/boot_logo-${SCREEN_WIDTH}x${SCREEN_HEIGHT}.bmp.gz /tmp/nandp1/boot_logo.bmp.gz && echo 'Custom boot image enabled'; sync; umount /tmp/nandp1; }; rmdir /tmp/nandp1"
+  },
+  {
+    "name": "Disable boot custom image",
+    "description": "",
+    "command": "mkdir -p /tmp/nandp1; mount /dev/nand0p1 /tmp/nandp1 && { cp /mnt/card/cfw/resources/boot_logo-original-${SCREEN_WIDTH}x${SCREEN_HEIGHT}.bmp.gz /tmp/nandp1/boot_logo.bmp.gz && echo 'Original boot image restored'; sync; umount /tmp/nandp1; }; rmdir /tmp/nandp1"
+  },
+  {
+    "name": "Enable max memory",
+    "description": "custom DTB from SD",
+    "command": "sh /mnt/card/cfw/resources/boot/enable-max-mem.sh"
+  },
+  {
+    "name": "Restore original DTB",
+    "description": "",
+    "command": "mkdir -p /tmp/nandp1; mount /dev/nand0p1 /tmp/nandp1 && { [ -f /tmp/nandp1/uenv-orig.txt ] && cp /tmp/nandp1/uenv-orig.txt /tmp/nandp1/uenv.txt && echo 'Boot DTB is restored, please restart the console' || echo 'No backup found, nothing to restore'; sync; umount /tmp/nandp1; }; rmdir /tmp/nandp1"
+  },
+  {
+    "name": "Memory usage",
+    "description": "free -m",
+    "command": "free -m;"
+  },
+  {
+    "name": "Get CPU Governor and usage",
+    "description": "",
+    "command": "cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor; cat /sys/devices/system/cpu/cpufreq/all_time_in_state;"
+  },
+  {
+    "name": "Swap status",
+    "description": "",
+    "command": "cat /proc/swaps; echo; free -m"
+  },
+  {
+    "name": "Swap ON",
+    "description": "256 MB swapfile on SD",
+    "command": "[ -f /mnt/card/swapfile ] || (echo 'Creating swapfile, please wait...' && dd if=/dev/zero of=/mnt/card/swapfile bs=1M count=256 && chmod 600 /mnt/card/swapfile && mkswap /mnt/card/swapfile); swapon /mnt/card/swapfile; cat /proc/swaps"
+  },
+  {
+    "name": "Swap OFF",
+    "description": "",
+    "command": "swapoff /mnt/card/swapfile; cat /proc/swaps"
+  }
 ]
