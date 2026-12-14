@@ -3,9 +3,9 @@
 ![image](img-v1.png)
 
 **SuperX CFW**
-Unlock full capability of your Powkiddy X series !
+Unlock the full capability of your Powkiddy X series!
 
-This CFW is basically a collection of softwares and emulators to replace the stock frontend !
+This CFW is basically a collection of software and emulators replacing the stock frontend!
 
 Join on Discord: https://discord.gg/t48fC9ESnJ
 
@@ -25,16 +25,42 @@ By installing this firmware, you agree that you do so entirely at your own risk 
 
 # Launcher: Simplermenu_plus (SMP)
 Button mapping:
-- A : enter or launch a rom
-- B : return / go back
-- Y : Add/remove ROM from Favorite list
-- L1/R1 : previous/next page in Rom List
+- A : Enter or Launch a ROM
+- B : Cancel / Go back
+- Y : Toggle ROM from Favorite list
+- X : Search for rom
+- L1/R1 : Previous/Next page in Rom List
 - Select : Can override the default core for a system OR for a specific ROM (change selection with LEFT/RIGHT)
 - Start : SMP options
 
 In case of adding roms in the folders, you have to Update Caches from SMP Options.
 
 Backlight is switched off after 1 minute of inactivity.
+
+# PCSX-ReARMed Standalone (PS1)
+
+- BIOS folder location is **cfw/apps/pcsx/bios**
+- SELECT opens the PCSX-ReARMed menu.
+- MENU Button is assigned to SELECT PSX button.
+
+# DraStic (NDS)
+
+BIOS folder location is **cfw/apps/drastic/system**
+The DraStic menu can be opened with the MENU button (seems to work only during the first seconds after the ROM starts).
+Drastic's Hotkey can be reached with the following keys:
+
+| Combination           | Action                                   |
+|-----------------------|------------------------------------------|
+| `MENU`                | DraStic main menu                        |
+| `SELECT` + `Start`    | Steward menu (extra options)             |
+| `SELECT` + `Y`        | Change overlay / wallpaper               |
+| `SELECT` + `A`        | Toggle alternate display mode            |
+| `SELECT` + `B`        | Change filter (pixel / blur)             |
+| `SELECT` + `←` / `→`  | Change screen layout                     |
+| `SELECT` + `R2`       | Quick save                               |
+| `SELECT` + `L2`       | Quick load                               |
+| `SELECT` + `R1`       | Quit Drastic                             |
+| `SELECT` + `L1`       | Fast forward                             |
 
 # Retroarch
 Use:
@@ -97,7 +123,6 @@ You can see retroarch logs by using DinguxCommander and going to /tmp folder.
 | Game Boy Color | gbc | gambatte, gearboy, tgbdual |
 | Intellivision | intellivision | freeintv |
 | J2ME | j2me | freej2me, freej2me-plus |
-| Master System | ms | genesis_plus_gx, picodrive |
 | Mega Drive / Genesis | md | genesis_plus_gx, picodrive |
 | Mega Duck | megaduck | gambatte, gearboy, tgbdual |
 | MSX | msx | bluemsx |
@@ -191,6 +216,12 @@ You can see retroarch logs by using DinguxCommander and going to /tmp folder.
 | vice_x64 | https://docs.libretro.com/library/vice/ |
 | vice_xvic | https://docs.libretro.com/library/vice/ |
 
+# Advanced scripts:
+- The SMP Advanced menu contains some scripts to enhance your device. Use at your own risk!
+   - Enable boot custom image / Disable boot custom image: Change boot image
+   - Enable max memory / Restore original DTB: Update NAND boot process to load a DTB (Device Tree) file from SD Card. This updated DTB file allows the use of locked built-in memory.
+   - SWAP ON/OFF : Create and enable a SWAP file on the SD Card. SWAP on SD is slow and not recommended. It reduces SD card lifespan.
+
 # Known issues:
  - Using 2x Video filter with PCSX-Rearmed core is creating graphical glitches
  - FPS overlay is upscaled with the core output when using Hardware upscaler.
@@ -200,14 +231,42 @@ You can see retroarch logs by using DinguxCommander and going to /tmp folder.
 # Installation:
  - Copy zip content on SD-card. run.sh must be at the root of the sdcard
  - You can copy your bios in CFW/retroarch/system, stock SD card contains some bios in game/.bios folder
- - 
+ - For PCSX-ReARMed and DraStic, copy the BIOS files in their respective folders
+   
  **Only in case of first installation:**
  - Reboot the console and perform the update when asked by the console. If the update is not detected, remove and insert the SD card when builtin frontend is started.
+ 
+ **Update from V1.1 to V1.2:**
+ - Due to various incompatibilities with SMP, please backup/rename the V1.1 CFW folder before applying V1.2. You can then restore RetroArch saves and settings.
  
 # Uninstall:
  - Remove run.sh
 
 # Changelog
+## V1.2 (Xmas 2026 edition) :
+
+### General
+- Add DraStic standalone emulator for Nintendo DS
+- Add PCSX-ReARMed standalone emulator for PS1
+- Add FFmpeg video player (thanks to @akdaglilbey). Limitation: no GUI/key support
+
+### SMP
+- Add loading screen when the charger is plugged in
+- Add Help screen
+- Add Advanced screen (unlock more memory, swap, etc.)
+- Add ROM search feature
+- Add Sections feature
+- Add multiple new themes (thanks to @dmolina007)
+- Add Autorun feature
+- Add ROM folder view
+- Add per-system/per-ROM CPU governor, screen scaling and filtering
+
+### RetroArch
+- Bump all cores to newest version (December 2026)
+- Add support for Amiga IPF disk images (capsimg.so)
+
+*Claude Code (AI) was used to develop parts of this release, some of them entirely.*
+
 ## V1.1:
 General:
 - Support of all Powkiddy ATM7051: x39, x39pro, x45, x51 and x70
@@ -250,7 +309,7 @@ SMP Launcher:
   - integer_scaling && keep_aspect: max scaling rounded to integer (x2,x3,x4)
   - !integer_scaling && !keep_aspect: full screen stretch
 - Charging mode do not start Retroarch
-- 3 new cores (mednafen_ngp, mednafen_vb, ffmpeg [degraded performances and crash])
+- 3 new cores (mednafen_ngp, mednafen_vb, ffmpeg [degraded performance and crash])
 - Correct gamepad button assignement
 - Earphone detection
 - ADB shell and file transfer activation on USB detection
@@ -274,9 +333,17 @@ SMP Launcher:
 - @dajoho [https://github.com/dajoho] for the help in adjusting building process and the custom and generic update.zip working on all consoles models.
 - @acmeplus [https://github.com/acmeplus] for his help and simplermenu_plus launcher ([https://github.com/rg35xx-cfw/simplermenu_plus](https://github.com/rg35xx-cfw/simplermenu_plus))
 - @FoxExe [https://github.com/FoxExe] for the firmware extractor/generator to update stock firmware ([https://github.com/FoxExe/PowKiddy_fw](https://github.com/FoxExe/PowKiddy_fw))
-- Retroarch/Libretro teams and all cores creators 
+- Retroarch/Libretro teams and all cores creators
+- Drastic – Nintendo DS emulator by **Exophase** (closed source, freeware).
+  Port/enhancements by **steward-fu** ([steward-fu/nds](https://github.com/steward-fu/nds)).
+- PCSX-ReARMed – PlayStation emulator by **notaz** and contributors,
+  based on PCSX / PCSX-Reloaded ([libretro/pcsx_rearmed](https://github.com/libretro/pcsx_rearmed)).
+  Licensed under GPLv2. Source of this port: [scooper540/pcsx_rearmed](https://github.com/scooper540/pcsx_rearmed) (branch `powkiddy`).
+- FFmpeg – This software uses code of [FFmpeg](https://ffmpeg.org) licensed under the
+  LGPLv2.1. Video player integration by @akdaglilbey.
 - DinguxCommander creator (https://tardigrade-nx.github.io/2011/dinguxcommander/)
 - st-sdl creator (https://github.com/benob/rs97_st-sdl)
+- capsimg – IPF support library by the Software Preservation Society (https://www.softpres.org)
   
 # Notes:
 
@@ -323,7 +390,7 @@ ctl.!default {
 
 ## Keybinding
 ```
-/* Powkiddy X39 Pro button mapping - customize based on your evtest results */
+/* Powkiddy X39 Pro button mapping - ATM7051 evdev key codes */
 #define EVDEV_BTN_A      158  
 #define EVDEV_BTN_B      139  
 #define EVDEV_BTN_X      308  
