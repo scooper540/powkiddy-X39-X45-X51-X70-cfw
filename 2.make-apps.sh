@@ -122,9 +122,10 @@ cd ..
 echo "----------------- BUILD DRASTIC ---------------"
 cd nds-x39
 ./build-drastic.sh
+mkdir "$(pwd)/../../output-sd/cfw/apps/drastic/system"
+cd ..
 
 echo "----------------- BUILD PCSX REARMED ---------------"
-cd ..
 cd pcsx_rearmed
 git submodule init
 git submodule update
@@ -132,6 +133,7 @@ SDL_CONFIG=$SYSROOT/usr/local/bin/sdl-config ./configure --enable-neon --enable-
 make -j8 X39=1
 rm -rf "$(pwd)/../../output-sd/cfw/apps/pcsx"
 mkdir "$(pwd)/../../output-sd/cfw/apps/pcsx"
+mkdir "$(pwd)/../../output-sd/cfw/apps/pcsx/bios"
 cp pcsx "$(pwd)/../../output-sd/cfw/apps/pcsx"
 cp pcsx.cfg "$(pwd)/../../output-sd/cfw/apps/pcsx"
 mkdir "$(pwd)/../../output-sd/cfw/apps/pcsx/skin"
