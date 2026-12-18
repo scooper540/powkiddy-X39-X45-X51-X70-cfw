@@ -1,2 +1,9 @@
 #!/bin/sh -x
-ffmpeg -loglevel quiet -re -i "$1" -vf transpose=2 -pix_fmt rgb565le -f fbdev /dev/fb0 -f alsa default
+case "$SDL_VIDEO_FBCON_ROTATION" in
+  CCW) VF="-vf transpose=2" ;;
+  CW)  VF="-vf transpose=1" ;;
+  UD)  VF="-vf hflip,vflip" ;;
+  *)   VF="" ;;
+esac
+
+ffmpeg -loglevel quiet -re -i "$1" $VF -pix_fmt rgb565le -f fbdev /dev/fb0 -f alsa default
