@@ -43,5 +43,10 @@
     "name": "Swap OFF",
     "description": "",
     "command": "swapoff /mnt/card/swapfile; cat /proc/swaps"
+  },
+  {
+    "name": "Toggle welcome/shutdown sound",
+    "description": "ON / OFF",
+    "command": "cd /mnt/card/cfw/resources || exit 1; if [ -f welcome.wav ] || [ -f shutdown.wav ]; then A=.wav; B=.wav.off; M=OFF; else A=.wav.off; B=.wav; M=ON; fi; for s in welcome shutdown; do [ -f $s$A ] && { mv -f $s$A $s$B || exit 1; }; done; sync; ls welcome$B shutdown$B && echo \"Welcome/shutdown sound: $M\""
   }
 ]
