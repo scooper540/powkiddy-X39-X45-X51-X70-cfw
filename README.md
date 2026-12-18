@@ -126,6 +126,7 @@ You can see retroarch logs by using DinguxCommander and going to /tmp folder.
 | Mega Drive / Genesis | md | genesis_plus_gx, picodrive |
 | Mega Duck | megaduck | gambatte, gearboy, tgbdual |
 | MSX | msx | bluemsx |
+| Nintendo DS | nds | drastic |
 | Neo Geo | neogeo | fbalpha2012, fbneo, fbneo_new |
 | Neo Geo CD | neocd | fbalpha2012, fbneo, fbneo_new |
 | Neo Geo Pocket | ngp | mednafen_ngp |
@@ -135,7 +136,7 @@ You can see retroarch logs by using DinguxCommander and going to /tmp folder.
 | PC Engine | pce | mednafen_pce, mednafen_pce_fast, mednafen_supergrafx |
 | PC Engine CD | pcecd | mednafen_pce, mednafen_pce_fast, mednafen_supergrafx |
 | Pico-8 | pico | fake08 |
-| PlayStation | ps | pcsx_rearmed |
+| PlayStation | ps | pcsx_rearmed_libretro, pcsx_rearmed_standalone |
 | Pokémon Mini | poke | pokemini |
 | ScummVM | scummvm | scummvm |
 | Sega Game Gear | gg | genesis_plus_gx, picodrive |
@@ -163,6 +164,7 @@ You can see retroarch logs by using DinguxCommander and going to /tmp folder.
 | bennugd | https://github.com/diekleinekuh/BennuGD_libretro |
 | bluemsx | https://docs.libretro.com/library/bluemsx/ |
 | cap32 | https://docs.libretro.com/library/cap32/ |
+| drastic | https://github.com/steward-fu/nds |
 | dosbox_pure | https://docs.libretro.com/library/dosbox_pure/ |
 | fake08 | https://github.com/jtothebell/fake-08 |
 | fbalpha2012 | https://docs.libretro.com/library/fbalpha2012/ |
@@ -194,7 +196,8 @@ You can see retroarch logs by using DinguxCommander and going to /tmp folder.
 | mrboom | https://docs.libretro.com/library/mrboom/ |
 | nestopia | https://docs.libretro.com/library/nestopia/ |
 | o2em | https://docs.libretro.com/library/o2em/ |
-| pcsx_rearmed | https://docs.libretro.com/library/pcsx_rearmed/ |
+| pcsx_rearmed_libretro | https://docs.libretro.com/library/pcsx_rearmed/ |
+| pcsx_rearmed_standalone |https://github.com/notaz/pcsx_rearmed |
 | picodrive | https://docs.libretro.com/library/picodrive/ |
 | pokemini | https://docs.libretro.com/library/pokemini/ |
 | prboom | https://docs.libretro.com/library/prboom/ |
