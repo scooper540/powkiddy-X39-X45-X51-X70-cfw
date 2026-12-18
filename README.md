@@ -259,6 +259,7 @@ You can see retroarch logs by using DinguxCommander and going to /tmp folder.
 - Add Advanced screen (unlock more memory, swap, etc.)
 - Add ROM search feature
 - Add Sections feature
+- Add Grid feature
 - Add multiple new themes (thanks to @dmolina007)
 - Add Autorun feature
 - Add ROM folder view
