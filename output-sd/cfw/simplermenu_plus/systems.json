@@ -98,7 +98,7 @@
             ".voc",
             ".m3u",
             ".cpr",
-            ".zip"
+            ".zip", ".7z"
         ]
     },
     "APPS": {
@@ -126,7 +126,7 @@
         "filtering": "software_nearest",
         "cpuGovernor": "interactive",
         "execs": [
-            "fbneo_libretro",
+            "fbneo_libretro", "fbneo_new_libretro", 
             "mame2003_plus_libretro",
             "mame2003_libretro",
             "mame2000_libretro",
@@ -157,7 +157,7 @@
         "romExts": [
             ".a26",
             ".bin",
-            ".zip"
+            ".zip", ".7z"
         ]
     },
     "ATARI 5200": {
@@ -200,7 +200,7 @@
         ],
         "romExts": [
             ".a78",
-            ".bin"
+            ".bin", ".zip", ".7z"
         ]
     },
     "ATARI LYNX": {
@@ -211,7 +211,7 @@
         "filtering": "software_nearest",
         "cpuGovernor": "interactive",
         "execs": [
-            "handy_libretro"
+            "handy_libretro", "mednafen_lynx_libretro"
         ],
         "romDirs": [
             "LYNX"
@@ -248,7 +248,7 @@
         "filtering": "software_nearest",
         "cpuGovernor": "interactive",
         "execs": [
-            "fbneo_libretro",
+            "fbneo_libretro", "fbneo_new_libretro",
             "mame2003_plus_libretro",
             "mame2003_libretro",
             "mame2000_libretro",
@@ -258,7 +258,7 @@
             "CAVE"
         ],
         "romExts": [
-            ".zip"
+            ".zip", ".7z"
         ]
     },
     "COMMODORE 64": {
@@ -302,7 +302,7 @@
             ".60",
             ".a0",
             ".b0",
-            ".rom"
+            ".rom", ".zip", ".7z"
         ],
         "execs": [
             "vice_x64_libretro",
@@ -324,7 +324,7 @@
         "filtering": "software_nearest",
         "cpuGovernor": "interactive",
         "execs": [
-            "fbneo_libretro",
+            "fbneo_libretro", "fbneo_new_libretro",
             "mame2003_plus_libretro",
             "mame2003_libretro",
             "mame2000_libretro",
@@ -346,7 +346,7 @@
         "filtering": "software_nearest",
         "cpuGovernor": "interactive",
         "execs": [
-            "fbneo_libretro",
+            "fbneo_libretro", "fbneo_new_libretro",
             "mame2003_plus_libretro",
             "mame2003_libretro",
             "mame2000_libretro",
@@ -356,7 +356,7 @@
             "CPS1"
         ],
         "romExts": [
-            ".zip"
+            ".zip", ".7z"
         ]
     },
     "CPS2": {
@@ -367,7 +367,7 @@
         "filtering": "software_nearest",
         "cpuGovernor": "interactive",
         "execs": [
-            "fbneo_libretro",
+            "fbneo_libretro", "fbneo_new_libretro",
             "mame2003_plus_libretro",
             "mame2003_libretro",
             "mame2000_libretro",
@@ -388,7 +388,7 @@
         "filtering": "software_nearest",
         "cpuGovernor": "interactive",
         "execs": [
-            "fbneo_libretro",
+            "fbneo_libretro", "fbneo_new_libretro",
             "mame2003_plus_libretro",
             "mame2003_libretro",
             "mame2000_libretro",
@@ -398,7 +398,7 @@
             "CPS3"
         ],
         "romExts": [
-            ".zip"
+            ".zip", ".7z"
         ]
     },
     "DOOM": {
@@ -415,7 +415,7 @@
             "DOOM"
         ],
         "romExts": [
-            ".wad"
+            ".wad", ".zip", ".7z"
         ]
     },
     "DOS": {
@@ -447,7 +447,7 @@
             ".jrc",
             ".tc",
             ".m3u",
-            ".m3u8"
+            ".m3u8", ".7z"
         ]
     },
     "FAIRCHILD": {
@@ -490,7 +490,7 @@
             ".fds",
             ".zip",
             ".unif",
-            ".uni"
+            ".uni", ".7z"
         ]
     },
     "FINALBURN ALPHA": {
@@ -501,7 +501,7 @@
         "filtering": "software_nearest",
         "cpuGovernor": "interactive",
         "execs": [
-            "fbneo_libretro",
+            "fbneo_libretro", "fbneo_new_libretro",
             "mame2003_plus_libretro",
             "mame2003_libretro",
             "mame2000_libretro",
@@ -553,7 +553,7 @@
             ".gb",
             ".gbc",
             ".zip",
-            ".dmg"
+            ".dmg", ".7z"
         ]
     },
     "GAME BOY ADVANCE": {
@@ -574,7 +574,7 @@
         "romExts": [
             ".gba",
             ".zip",
-            ".bin"
+            ".bin", ".7z"
         ]
     },
     "GAME BOY COLOR": {
@@ -594,7 +594,7 @@
         ],
         "romExts": [
             ".gbc",
-            ".zip"
+            ".zip", ".7z"
         ]
     },
     "GAME GEAR": {
@@ -614,7 +614,7 @@
         "romExts": [
             ".gg",
             ".zip",
-            ".7zip"
+            ".7zip", ".7z"
         ]
     },
     "INTELLIVISION": {
@@ -653,7 +653,7 @@
             "J2ME"
         ],
         "romExts": [
-            ".jar"
+            ".jar", ".zip", ".7z"
         ]
     },
     "MEGADUCK": {
@@ -675,7 +675,7 @@
             ".gb",
             ".gbc",
             ".zip",
-            ".dmg"
+            ".dmg", ".7z"
         ]
     },
     "MSX": {
@@ -710,13 +710,14 @@
         "cpuGovernor": "interactive",
         "execs": [
             "fbneo_libretro",
+	    "fbneo_new_libretro",
             "fbalpha2012_libretro"
         ],
         "romDirs": [
             "NEOGEO"
         ],
         "romExts": [
-            ".zip"
+            ".zip", ".7z"
         ]
     },
     "NEO GEO CD": {
@@ -728,6 +729,7 @@
         "cpuGovernor": "interactive",
         "execs": [
             "fbneo_libretro",
+	    "fbneo_new_libretro",
             "fbalpha2012_libretro"
         ],
         "romDirs": [
@@ -737,7 +739,7 @@
             ".bin",
             ".cue",
             ".iso",
-            ".chd"
+            ".chd", ".zip", ".7z"
         ]
     },
     "NEO GEO POCKET": {
@@ -800,7 +802,7 @@
             ".fds",
             ".zip",
             ".unif",
-            ".uni"
+            ".uni", ".7z"
         ]
     },
 	"NINTENDO DS": {
@@ -906,7 +908,7 @@
         ],
         "romExts": [
             ".p8",
-            ".png"
+            ".png", ".zip", ".7z"
         ]
     },
     "PLAYSTATION": {
@@ -957,7 +959,7 @@
         ],
         "romExts": [
             ".min",
-            ".zip"
+            ".zip", ".7z"
         ]
     },
     "PORTS": {
@@ -1000,7 +1002,7 @@
             ".smc",
             ".swc",
             ".zip",
-            ".7z"
+            ".7z", ".bs"
         ]
     },
     "SCUMMVM": {
@@ -1019,7 +1021,7 @@
         "romExts": [
             ".scummvm",
             ".zip",
-            ".7zip"
+            ".7zip", ".7z"
         ]
     },
     "SEGA 32X": {
@@ -1051,7 +1053,7 @@
             ".gg",
             ".sg",
             ".68k",
-            ".sgd"
+            ".sgd", ".32x", ".zip", ".7z"
         ]
     },
     "SEGA CD": {
@@ -1075,7 +1077,7 @@
             ".iso",
             ".chd",
             ".68k",
-            ".sgd"
+            ".sgd", ".zip", ".7z"
         ]
     },
     "SEGA GENESIS": {
@@ -1107,7 +1109,7 @@
             ".gg",
             ".sg",
             ".68k",
-            ".sgd"
+            ".sgd", ".zip", ".7z"
         ]
     },
     "SEGA MASTER SYSTEM": {
@@ -1126,7 +1128,7 @@
         ],
         "romExts": [
             ".sms",
-            ".sgd"
+            ".sgd", ".zip", ".7z"
         ]
     },
     "SEGA SG-1000": {
@@ -1149,7 +1151,7 @@
             ".sg",
             ".mv",
             ".bin",
-            ".rom"
+            ".rom", ".zip", ".7z"
         ]
     },
     "SNES": {
@@ -1222,7 +1224,7 @@
         "romExts": [
             ".gbc",
             ".sfc",
-            ".zip"
+            ".zip", ".7z"
         ]
     },
     "SUPER GRAFX": {
