@@ -40,8 +40,6 @@ Backlight is switched off after 1 minute of inactivity.
 # PCSX-ReARMed Standalone (PS1)
 
 - BIOS folder location is **cfw/apps/pcsx/bios**
-- SELECT opens the PCSX-ReARMed menu.
-- MENU Button is assigned to SELECT PSX button.
 
 # DraStic (NDS)
 
