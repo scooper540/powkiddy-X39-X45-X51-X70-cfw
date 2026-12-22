@@ -11,4 +11,4 @@ set -e
 ./6.strip-cores.sh
 
 cd output-sd
-7z a ../SuperX-v1.1.7z *
+7z a ../SuperX-v1.2.7z *

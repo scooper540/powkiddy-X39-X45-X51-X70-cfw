@@ -57,6 +57,8 @@ make \
 	CC="$CC" \
 	CFLAGS="$CFLAGS -I. -I$SYSROOT/usr/local/include/SDL -I$SYSROOT/usr/local/include -D_GNU_SOURCE=1 -D_REENTRANT -DVERSION=\\\"0.3\\\" -DPOWKIDDY -std=gnu11 -fPIC -ffunction-sections -fdata-sections -Wall" \
 	LDFLAGS="-lc -L$SYSROOT/usr/local/lib -L$SYSROOT/usr/lib -lSDL -lpthread -lutil -lasound"
+rm -rf "$(pwd)/../../output-sd/cfw/apps/st"
+mkdir "$(pwd)/../../output-sd/cfw/apps/st"
 cp st "$(pwd)/../../output-sd/cfw/apps/st"
 cd ..
 
@@ -117,9 +119,33 @@ make -j$NUM_THREAD
 cp src/strace "$(pwd)/../../output/usr/bin"
 cd ..
 
+echo "----------------- BUILD DRASTIC ---------------"
+cd nds-x39
+./build-drastic.sh
+mkdir "$(pwd)/../../output-sd/cfw/apps/drastic/system"
+cd ..
 
-#git clone --branch r24 https://github.com/notaz/pcsx_rearmed.git
-#cd pcsx_rearmed
-#git submodule init
-#git submodule update
-#SDL_CONFIG=$SYSROOT/usr/local/bin/sdl-config ./configure --enable-neon --enable-threads --sound-drivers=sdl
+echo "----------------- BUILD PCSX REARMED ---------------"
+cd pcsx_rearmed
+git submodule init
+git submodule update
+SDL_CONFIG=$SYSROOT/usr/local/bin/sdl-config ./configure --enable-neon --enable-threads --sound-drivers="alsa"
+make -j8 X39=1
+rm -rf "$(pwd)/../../output-sd/cfw/apps/pcsx"
+mkdir "$(pwd)/../../output-sd/cfw/apps/pcsx"
+mkdir "$(pwd)/../../output-sd/cfw/apps/pcsx/bios"
+cp pcsx "$(pwd)/../../output-sd/cfw/apps/pcsx"
+cp pcsx.cfg "$(pwd)/../../output-sd/cfw/apps/pcsx"
+mkdir "$(pwd)/../../output-sd/cfw/apps/pcsx/skin"
+cp -rf skin/* "$(pwd)/../../output-sd/cfw/apps/pcsx/skin"
+mkdir  "$(pwd)/../../output-sd/cfw/apps/pcsx/plugins"
+cp -L plugins/*.so "$(pwd)/../../output-sd/cfw/apps/pcsx/plugins"
+cd ..
+
+echo "----------------- BUILD Device Tree Tool ---------------"
+rm -rf dtc-build
+git clone https://github.com/mathworks/dtc-build.git
+cd dtc-build/mw-dtc/dtc-1.7.2
+make
+make install PREFIX= DESTDIR="$SYSROOT/../output/"
+cd ../../..

@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Enable boot custom image",
+    "description": "",
+    "command": "mkdir -p /tmp/nandp1; mount /dev/nand0p1 /tmp/nandp1 && { cp /mnt/card/cfw/resources/boot_logo-${SCREEN_WIDTH}x${SCREEN_HEIGHT}.bmp.gz /tmp/nandp1/boot_logo.bmp.gz && echo 'Custom boot image enabled'; sync; umount /tmp/nandp1; }; rmdir /tmp/nandp1"
+  },
+  {
+    "name": "Disable boot custom image",
+    "description": "",
+    "command": "mkdir -p /tmp/nandp1; mount /dev/nand0p1 /tmp/nandp1 && { cp /mnt/card/cfw/resources/boot_logo-original-${SCREEN_WIDTH}x${SCREEN_HEIGHT}.bmp.gz /tmp/nandp1/boot_logo.bmp.gz && echo 'Original boot image restored'; sync; umount /tmp/nandp1; }; rmdir /tmp/nandp1"
+  },
+  {
+    "name": "Enable max memory",
+    "description": "custom DTB from SD",
+    "command": "sh /mnt/card/cfw/resources/boot/enable-max-mem.sh"
+  },
+  {
+    "name": "Restore original DTB",
+    "description": "",
+    "command": "mkdir -p /tmp/nandp1; mount /dev/nand0p1 /tmp/nandp1 && { [ -f /tmp/nandp1/uenv-orig.txt ] && cp /tmp/nandp1/uenv-orig.txt /tmp/nandp1/uenv.txt && echo 'Boot DTB is restored, please restart the console' || echo 'No backup found, nothing to restore'; sync; umount /tmp/nandp1; }; rmdir /tmp/nandp1"
+  },
+  {
+    "name": "Memory usage",
+    "description": "free -m",
+    "command": "free -m;"
+  },
+  {
+    "name": "Get CPU Governor and usage",
+    "description": "",
+    "command": "cat /sys/devices/system/cpu/cpu0/cpufreq/scaling_governor; cat /sys/devices/system/cpu/cpufreq/all_time_in_state;"
+  },
+  {
+    "name": "Swap status",
+    "description": "",
+    "command": "cat /proc/swaps; echo; free -m"
+  },
+  {
+    "name": "Swap ON",
+    "description": "256 MB swapfile on SD",
+    "command": "[ -f /mnt/card/swapfile ] || (echo 'Creating swapfile, please wait...' && dd if=/dev/zero of=/mnt/card/swapfile bs=1M count=256 && chmod 600 /mnt/card/swapfile && mkswap /mnt/card/swapfile); swapon /mnt/card/swapfile; cat /proc/swaps"
+  },
+  {
+    "name": "Swap OFF",
+    "description": "",
+    "command": "swapoff /mnt/card/swapfile; cat /proc/swaps"
+  },
+  {
+    "name": "Toggle welcome/shutdown sound",
+    "description": "ON / OFF",
+    "command": "cd /mnt/card/cfw/resources || exit 1; if [ -f welcome.wav ] || [ -f shutdown.wav ]; then A=.wav; B=.wav.off; M=OFF; else A=.wav.off; B=.wav; M=ON; fi; for s in welcome shutdown; do [ -f $s$A ] && { mv -f $s$A $s$B || exit 1; }; done; sync; ls welcome$B shutdown$B && echo \"Welcome/shutdown sound: $M\""
+  }
+]

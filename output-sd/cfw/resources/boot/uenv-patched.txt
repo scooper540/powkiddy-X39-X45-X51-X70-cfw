@@ -1,0 +1,8 @@
+dbg=echo ">>> uenvcmd start"; printenv bootargs.add; fatls nand 0:1
+clr=mw.l 0x00007fc0 0 1; mw.l 0x010fffc0 0 1; mw.l 0x00e00000 0 1
+ldn=echo ">>> NAND"; fatload nand 0:1 0x00007fc0 uImage; fatload nand 0:1 0x010fffc0 ramdisk.img; fatload nand 0:1 0x00e00000 kernel.dtb
+lds=echo ">>> SD"; mmc rescan; fatls mmc 0:1 cfw/resources/boot; fatload mmc 0:1 0x00007fc0 cfw/resources/boot/uImage; fatload mmc 0:1 0x010fffc0 cfw/resources/boot/ramdisk.img
+ldf=setenv filesize 0; fatload mmc 0:1 0x00e00000 cfw/resources/boot/kernel.dtb; setenv bootargs.add ${bootargs.add} dbg_sddtb=${filesize}
+dob=echo ">>> bootm"; bootm 0x00007fc0 0x010fffc0 0x00e00000; echo ">>> bootm FAILED -> fallback NAND"
+uenvcmd=setenv os_type linux; run dbg; run clr; run ldn; run lds; run ldf; run dob
+bootargs.add=noinitrd root=/dev/nand0p4 rootfstype=squashfs init=/bin/init
